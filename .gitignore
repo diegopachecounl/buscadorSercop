@@ -1,0 +1,138 @@
+# ============================================
+#  Entorno virtual
+# ============================================
+.venv/
+venv/
+env/
+ENV/
+*.egg-info/
+
+# ============================================
+#  Python: cachés y bytecode
+# ============================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg
+
+# Cachés de herramientas de testing / linting
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ============================================
+#  DATOS GENERADOS (¡MUY IMPORTANTE!)
+# ============================================
+# Toda la carpeta data/ se ignora por completo.
+# Los Parquet y CSV pueden pesar GBs y se regeneran con el pipeline.
+data/
+
+# Si en el futuro decides versionar algún archivo de muestra,
+# puedes forzarlo con una excepción como esta:
+# !data/samples/ejemplo.parquet
+
+# ============================================
+#  Archivos generados durante la ejecución
+# ============================================
+# Captcha descargado en cada búsqueda (se sobrescribe)
+captcha.png
+
+# Archivos CSV sueltos que generes fuera de data/
+*.csv
+# (excepto los que estén en data/, que ya están ignorados por la regla anterior)
+
+# ============================================
+#  Jupyter Notebooks
+# ============================================
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# ============================================
+#  Editores / IDEs
+# ============================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Excepto la configuración de VSCode que sí quieras compartir:
+# !.vscode/settings.json
+# !.vscode/launch.json
+
+# ============================================
+#  Sistema operativo
+# ============================================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ============================================
+#  Logs y temporales
+# ============================================
+*.log
+*.tmp
+*.bak
+
+# ============================================
+#  Secretos / configuración local
+# ============================================
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+
+# ============================================
+#  Backups del script legacy
+# ============================================
+busquedaSERCOP_legacy.py
+
+# Entorno virtual
+.venv/
+venv/
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+*.so
+
+# Datos generados
+data/
+*.parquet
+*.csv
+
+# Captcha
+captcha.png
+
+# IDEs
+.vscode/
+.idea/
+
+# SO
+.DS_Store
+Thumbs.db
+
+# Logs y temporales
+*.log
+*.tmp
+*.bak
+
+# Backups
+busquedaSERCOP_legacy.py
+
+.venv/
+__pycache__/
+*.py[cod]
+data/
+*.parquet
+*.csv
+captcha.png
+busquedaSERCOP_legacy.py

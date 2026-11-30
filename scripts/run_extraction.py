@@ -21,8 +21,8 @@ log = get_logger("scripts.run_extraction")
 def main():
     # ---------- Configuración de la búsqueda ----------
     TIPO = ""                    # "" = TODOS los procesos
-    F_INI = "2026-11-18"
-    F_FIN = "2026-11-20"
+    F_INI = "2026-10-01"
+    F_FIN = "2026-11-01"
 
     log.info(f"🚀 Iniciando extracción  |  tipo={TIPO or 'TODOS'}  |  {F_INI} → {F_FIN}")
 

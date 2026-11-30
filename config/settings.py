@@ -77,3 +77,44 @@ GOLD_DIR = DATA_DIR / "gold"       # se usará en el Paso 4
 # Crear las carpetas al importar (idempotente)
 for _d in (BRONZE_DIR, SILVER_DIR, GOLD_DIR):
     _d.mkdir(parents=True, exist_ok=True)
+
+# ---------- Traducción de códigos internos 't' a nombres legibles ----------
+# Nota: 't' es el código que devuelve el JSON en el campo "t".
+# 'txtCodigoTipoCompra' es el código que enviamos en la petición (4217, 4246, etc.).
+# NO son el mismo catálogo. Este mapeo se irá ampliando.
+MAPA_TIPO_PROCESO = {
+    "4286": "Concurso público",
+    "4285": "Subasta Inversa Electrónica",
+    "4284": "Contratación directa",
+    "4283": "Cotización",
+    "4286": "Concurso público",
+    "4600": "Lista Corta por Contratación Directa Desierta",
+    "4601": "Concurso Público por Contratación Directa Desierta",
+    "4602": "Concurso Público por Lista Corta Desierta",
+    "4603": "Contratación Directa por Terminación Unilateral",
+    "4501": "Licitación de Seguros",
+    "4503": "Cotización por Terminación Unilateral",
+    "4504": "Subasta Inversa Corporativa",
+    "4505": "Convenio Marco",
+    "4506": "Ferias Inclusivas",
+    "4213": "Contratación directa",
+    "4216": "Lista corta",
+    "4217": "Concurso público",
+    "4245": "Cotización",
+    "4246": "Menor Cuantía",
+    "4207": "Producción Nacional",
+    "4209": "Precalificación",
+    "386":  "Subasta Inversa Electrónica",
+    "387":  "Licitación",
+    "451":  "Publicación",
+}
+
+# ---------- Base de datos DuckDB (capa Gold) ----------
+DB_PATH = DATA_DIR / "sercop.duckdb"
+
+# Plantilla para construir la URL individual de cada proceso.
+# Se usa en la tabla `procesos` para precalcular `url_detalle`.
+URL_DETALLE_TEMPLATE = (
+    "https://www.compraspublicas.gob.ec/ProcesoContratacion/compras/PC/"
+    "informacionProcesoContratacion2.cpe?idSoliCompra={id_interno}"
+)

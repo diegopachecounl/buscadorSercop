@@ -1,0 +1,9 @@
+requests
+beautifulsoup4
+tenacity
+urllib3
+polars
+duckdb
+pyarrow
+numpy
+pandas
